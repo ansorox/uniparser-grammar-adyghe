@@ -70,7 +70,6 @@ def analyze(freqListFile, paradigmFile, lexFile, lexRulesFile,
     t1 = time.time()
 
     m.verbose = 0
-    # To run tests use: python test_parser.py
     # m.parse('doməx', printOut=True)
     # m.parse('фаеу', printOut=True)
     # m.parse('ипащэу', printOut=True)

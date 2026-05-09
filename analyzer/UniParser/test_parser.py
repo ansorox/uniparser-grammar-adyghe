@@ -1,7 +1,26 @@
 """Tests for the morphological analyzer."""
 
 import sys
-from test_utils import init_parser
+import grammar
+import morph_parser
+
+
+def init_parser():
+    """Initialize and configure the morphological parser."""
+    g = grammar.Grammar(verbose=False)
+    g.load_stem_conversions(['../stem_conversions.txt'])
+    g.load_paradigms(['../paradigms.txt'], compileParadigms=False)
+    g.load_lexemes(['../lexemes.txt'])
+    g.load_lex_rules(['../lex_rules.txt'])
+    g.load_derivations(['../derivations.txt'])
+    g.load_clitics(['../clitics.txt'])
+    g.load_bad_analyses(['../bad_analyses.txt'])
+    g.compile_all()
+
+    parser = morph_parser.Parser(verbose=0, parsingMethod='fst')
+    parser.fill_stems()
+    parser.fill_affixes()
+    return parser
 
 
 def has_lemma(parser, word, lemma):
