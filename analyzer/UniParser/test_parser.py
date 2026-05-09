@@ -1,54 +1,120 @@
 """Tests for the morphological analyzer."""
 
-import json
 import sys
 from test_utils import init_parser
 
 
-def has_expected_analysis(parser, word, expected):
-    """Check if word has at least one analysis matching expected criteria."""
+def has_lemma(parser, word, lemma):
+    """Check if word has at least one analysis with the specified lemma."""
     analyses = parser.parse(word)
     for ana in analyses:
-        if all(getattr(ana, field, None) == value for field, value in expected.items()):
+        if getattr(ana, 'lemma', None) == lemma:
             return True
     return False
 
 
-def run_tests(test_data):
-    """Run all tests from test data dictionary."""
-    print("Initializing parser...")
+def has_gloss(parser, word, gloss):
+    """Check if word has at least one analysis with the specified gloss."""
+    analyses = parser.parse(word)
+    for ana in analyses:
+        if getattr(ana, 'gloss', None) == gloss:
+            return True
+    return False
+
+
+def lacks_analysis(parser, word, excluded):
+    """Check that word does NOT have any analysis matching excluded criteria.
+
+    Args:
+        parser: The morphological parser
+        word: The word form to analyze
+        excluded: Dictionary with fields that should NOT appear together in any analysis
+                 (e.g., {'lemma': 'xyz'} or {'gloss': 'STEM-PST'})
+
+    Returns:
+        True if no analysis matches the excluded criteria, False otherwise
+    """
+    analyses = parser.parse(word)
+    for ana in analyses:
+        if all(getattr(ana, field, None) == value for field, value in excluded.items()):
+            return False
+    return True
+
+
+def run_simple_tests(parser, test_cases, test_func, test_name):
+    """Run simple tests with a given test function."""
+    print(f"\n{test_name}")
+    print("=" * 60)
+
+    passed = 0
+    for test_case in test_cases:
+        if test_func(parser, *test_case[:-1]):
+            passed += 1
+            print(f"  ✓ {test_case[-1]}")
+        else:
+            print(f"  ✗ {test_case[-1]}")
+
+    print(f"\n{passed}/{len(test_cases)} passed")
+    print("=" * 60)
+    return passed == len(test_cases)
+
+
+def test_lemmas():
+    """Test that specific lemmas exist for word forms."""
     parser = init_parser()
 
-    print("\nRUNNING TESTS")
-    print("=" * 60)
+    test_cases = [
+        ("марие", "Марие", "'марие' has lemma 'Марие'"),
+        ("зэфэгубжыгъэ", "губжын", "'зэфэгубжыгъэ' has lemma 'губжын'"),
+        ("мэкIыжьы", "кIын", "'мэкIыжьы' has lemma 'кIын'"),
+        ("сыриш", "шын", "'сыриш' has lemma 'шын'"),
+        ("арых", "хын", "'арых' has lemma 'хын'"),
+    ]
 
-    passed = total = 0
+    return run_simple_tests(parser, test_cases, has_lemma, "LEMMA TESTS")
 
-    for word, expected_analyses in test_data.items():
-        print(f"\nTesting: {word}")
 
-        for expected in expected_analyses:
-            criteria = {k: v for k, v in expected.items() if k != 'wf'}
+def test_glosses():
+    """Test that specific glosses exist for word forms."""
+    parser = init_parser()
 
-            total += 1
-            if has_expected_analysis(parser, word, criteria):
-                passed += 1
-                print(f"  ✓ {expected.get('lemma', '?')} ({expected.get('gramm', '?')})")
-            else:
-                print(f"  ✗ {expected.get('lemma', '?')} ({expected.get('gramm', '?')})")
+    test_cases = [
+        ("арых", "STEM-PRED-PL", "'арых' has gloss 'STEM-PRED-PL'"),
+        ("зэфэгубжыгъэ", "REC.IO-BEN-STEM-PST", "'зэфэгубжыгъэ' has gloss 'REC.IO-BEN-STEM-PST'"),
+        ("мэкIыжьы", "DYN-STEM-RE", "'мэкIыжьы' has gloss 'DYN-STEM-RE'"),
+        ("марие", "STEM", "'марие' has gloss 'STEM'"),
+        ("сыриш", "1SG.ABS-POSS-STEM", "'сыриш' has gloss '1SG.ABS-POSS-STEM'"),
+    ]
 
-    print("\n" + "=" * 60)
-    print(f"RESULTS: {passed}/{total} passed")
-    print("=" * 60)
+    return run_simple_tests(parser, test_cases, has_gloss, "GLOSS TESTS")
 
-    return passed == total
+
+def test_excluded_analyses():
+    """Test that specific analyses do NOT exist for word forms."""
+    parser = init_parser()
+
+    test_cases = [
+        ("марие", {"lemma": "кIын"}, "'марие' should not have lemma 'кIын'"),
+        ("марие", {"gloss": "STEM-PST"}, "'марие' should not have gloss 'STEM-PST'"),
+        ("зэфэгубжыгъэ", {"lemma": "хын"}, "'зэфэгубжыгъэ' should not have lemma 'хын'"),
+        ("арых", {"lemma": "губжын"}, "'арых' should not have lemma 'губжын'"),
+    ]
+
+    return run_simple_tests(parser, test_cases, lacks_analysis, "EXCLUSION TESTS")
 
 
 def main():
-    with open('expected_analyses.json', encoding='utf-8') as f:
-        test_data = json.load(f)
+    results = [
+        test_lemmas(),
+        test_glosses(),
+        test_excluded_analyses()
+    ]
 
-    all_passed = run_tests(test_data)
+    all_passed = all(results)
+    print("\n" + "=" * 60)
+    print(f"OVERALL: {'ALL TESTS PASSED' if all_passed else 'SOME TESTS FAILED'}")
+    print("=" * 60)
+
     sys.exit(0 if all_passed else 1)
 
 
