@@ -1,0 +1,105 @@
+{
+  "арых": [
+    {
+      "wf": "арых",
+      "lemma": "а",
+      "gramm": "NPRO,pred,pl",
+      "gloss": "STEM-PRED-PL",
+      "wfGlossed": "а-ры-х"
+    },
+    {
+      "wf": "арых",
+      "lemma": "[хын]",
+      "gramm": "V,tr,3.io,pl.io,trans",
+      "gloss": "3PL.IO-TRANS-STEM",
+      "wfGlossed": "а-ры-х"
+    },
+    {
+      "wf": "арых",
+      "lemma": "хын",
+      "gramm": "V,tr,3.io,pl.io,dat,3.erg,sg.erg",
+      "gloss": "3PL.IO-DAT-3SG.ERG-STEM",
+      "wfGlossed": "а-р-ы-х"
+    },
+    {
+      "wf": "арых",
+      "lemma": "хын",
+      "gramm": "V,tr,3.io,pl.io,trans",
+      "gloss": "3PL.IO-TRANS-STEM",
+      "wfGlossed": "а-ры-х"
+    },
+    {
+      "wf": "арых",
+      "lemma": "хын",
+      "gramm": "V,tr,3.io,pl.io,loc",
+      "gloss": "3PL.IO-LOC-STEM",
+      "wfGlossed": "а-ры-х"
+    },
+    {
+      "wf": "арых",
+      "lemma": "[хын]",
+      "gramm": "V,tr,3.io,pl.io,loc",
+      "gloss": "3PL.IO-LOC-STEM",
+      "wfGlossed": "а-ры-х"
+    }
+  ],
+  "зэфэгубжыгъэ": [
+    {
+      "wf": "зэфэгубжыгъэ",
+      "lemma": "губжын",
+      "gramm": "V,intr,rec.io,ben,pst",
+      "gloss": "REC.IO-BEN-STEM-PST",
+      "wfGlossed": "зэ-фэ-губжы-гъэ"
+    }
+  ],
+  "мэкIыжьы": [
+    {
+      "wf": "мэкIыжьы",
+      "lemma": "кIын",
+      "gramm": "V,intr,dyn,re",
+      "gloss": "DYN-STEM-RE",
+      "wfGlossed": "мэ-кIы-жьы"
+    }
+  ],
+  "марие": [
+    {
+      "wf": "марие",
+      "lemma": "Марие",
+      "gramm": "N,persn,sg",
+      "gloss": "STEM",
+      "wfGlossed": "марие"
+    }
+  ],
+  "сыриш": [
+    {
+      "wf": "сыриш",
+      "lemma": "шын",
+      "gramm": "V,tr,1.abs,sg.abs,3.io,sg.io,dat,3.erg,sg.erg",
+      "gloss": "1SG.ABS-DAT-3SG.ERG-STEM",
+      "wfGlossed": "сы-р-и-ш"
+    },
+    {
+      "wf": "сыриш",
+      "lemma": "шы",
+      "gramm": "N,NtoV,1.abs,sg.abs,p.3sg,poss,sg",
+      "gloss": "1SG.ABS-POSS-STEM",
+      "wfGlossed": "сы-ри-ш"
+    },
+    {
+      "wf": "сыриш",
+      "lemma": "шын",
+      "gramm": "V,tr,1.abs,sg.abs,3.io,sg.io,loc,3.erg,sg.erg",
+      "gloss": "1SG.ABS-LOC-3SG.ERG-STEM",
+      "wfGlossed": "сы-р-и-ш"
+    }
+  ],
+  "пае": [
+    {
+      "wf": "пае",
+      "lemma": "[ен]",
+      "gramm": "V,intr,stat,3.io,sg.io,loc,alt_stem",
+      "gloss": "LOC-STEM",
+      "wfGlossed": "па-е"
+    }
+  ]
+}
