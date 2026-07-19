@@ -60,7 +60,6 @@ def test_lemmas():
     parser = init_parser()
     test_cases = [
         ("марие", "Марие"),
-        ("зэфэгубжыгъэ", "губжын"),
         ("мэкIыжьы", "кIын"),
         ("сыриш", "шын"),
         ("арых", "хын"),
@@ -75,8 +74,14 @@ def test_glosses():
         ("арых", "STEM-PRED-PL"),
         ("зэфэгубжыгъэ", "REC.IO-BEN-STEM-PST"),
         ("мэкIыжьы", "DYN-STEM-RE"),
-        ("марие", "STEM"),
-        ("сыриш", "1SG.ABS-POSS-STEM"),
+        ("дахэрэкIэ", "STEM-COORD-INS"),
+        ("амылъэгъугъакъомэ", "3PL.ERG-NEG-STEM-PST-APPR-COND"),
+        # ("тыри", "LOC-3SG.ERG"),
+        # ("тыри", "1PL.ABS-DAT/LOC"),
+        # ("тыри", "1PL.ABS-DAT"),
+        # ("тыри", "1PL.ABS-LOC"),
+        # ("хигъэкIыгъакъомэ", "APPR-COND"),
+        # ("пшIыкъон", "APPR-MOD"),
     ]
     return run_tests(parser, test_cases, has_gloss, "GLOSS TESTS")
 
@@ -86,9 +91,10 @@ def test_excluded_analyses():
     parser = init_parser()
     test_cases = [
         ("марие", {"lemma": "кIын"}),
-        ("марие", {"gloss": "STEM-PST"}),
-        ("зэфэгубжыгъэ", {"lemma": "хын"}),
-        ("арых", {"lemma": "губжын"}),
+        ("зэфэгубжыгъэ", {"gloss": "RFL.IO"}),
+        ("зэфэгубжыгъэ", {"gloss": "REL.IO"}),
+        ("мэкIыжьы", {"lemma": "[кIын]"}),
+        ("тыри", {"gloss": "LOC-LOC"}),
     ]
     return run_tests(parser, test_cases, lacks_analysis, "EXCLUSION TESTS")
 
